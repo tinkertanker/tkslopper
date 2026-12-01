@@ -41,7 +41,7 @@ See [the architecture overview](docs/architecture.md), [threat model](docs/threa
 
 This is intentionally a narrow, versioned OpenAI-compatible shape. It is not advertised as full OpenAI API compatibility. A buffered Chat HTTP 200 can be complete, truncated, refused/filtered, or incomplete; full-result consumers must require `finish_reason: "stop"` and non-empty content. See [the OpenAPI specification](openapi/tkslopper.openapi.yaml) and [buffered Chat outcome decision](docs/adr/0011-buffered-chat-outcomes.md).
 
-Private routes support OpenAI-compatible providers and native Anthropic Messages, including Claude Haiku 5.5. Claude uses the same public endpoints and aliases with an [explicit request subset](docs/configuration.md#native-anthropic); clients never receive provider keys. See [current model recommendations](docs/configuration.md#model-refresh-checked-2026-10-09) and the [first-deploy examples](docs/runbooks/first-deploy.md). Repository support does not enable a live route.
+Private routes support OpenAI-compatible providers and native Anthropic Messages, including Claude Haiku 5.5. Claude uses the same public endpoints and aliases with an [explicit request subset](docs/configuration.md#native-anthropic); clients never receive provider keys. See [current model recommendations](docs/configuration.md#model-refresh) and the [first-deploy examples](docs/runbooks/first-deploy.md). Repository support does not enable a live route.
 
 Example capability aliases (policy data, not hard-coded product behavior):
 
