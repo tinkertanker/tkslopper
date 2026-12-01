@@ -147,6 +147,8 @@ describe("real AI SDK transport wire compatibility", () => {
     { strict: true, model: "gpt-6.1-sol" },
     { strict: true, model: "gpt-6.1-terra" },
     { strict: true, model: "gpt-6-astra" },
+    { strict: true, model: "gpt-6.2-sol" },
+    { strict: true, model: "gpt-6.2-astra" },
   ])(
     "preserves Responses fields with $model, strict=$strict",
     async ({ strict, model }) => {

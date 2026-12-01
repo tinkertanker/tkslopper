@@ -91,7 +91,7 @@ For low-cost Claude, use this alternative route (not both under the same ID):
 }
 ```
 
-The model IDs were checked against official docs on 2026-11-01. See [current options and the native Anthropic request subset](../configuration.md#native-anthropic). Choose a deadline below the product's outer timeout. Do not silently remap an existing alias that accepts sampling controls or `json_object` to Claude; provision an approved compatible alias/version. New routes still need provider-account access and a synthetic canary.
+The model IDs were checked against official docs on 2026-12-01. See [current options and the native Anthropic request subset](../configuration.md#native-anthropic). Choose a deadline below the product's outer timeout. Do not silently remap an existing alias that accepts sampling controls or `json_object` to Claude; provision an approved compatible alias/version. New routes still need provider-account access and a synthetic canary.
 
 ### Optional November 2026 routes
 
@@ -131,6 +131,59 @@ These additional examples are opt-in private configuration, not replacements for
 ```
 
 Flags describe the gateway's supported subset, not every upstream feature. Terra tool calling requires Responses upstream, but the gateway exposes no tools on either endpoint. Fable always thinks adaptively; output ceilings include thinking, and the example 60-second deadline is not a long-horizon latency guarantee. Approve product-specific deadlines, conservative prices and ceilings before enablement. Verify account access and canary results separately; this refresh used no paid provider calls. Publish consistent display metadata only on explicitly approved aliases (`GPT-6.1 Terra` / `openai` / `balanced`, or `Claude Fable 5.1` / `anthropic` / `premium`).
+
+### Optional December 2026 routes
+
+These are further opt-in private examples under the same rules: they do not replace the low-cost routes, overwrite the November route IDs, or remap any alias. Existing GPT-6.1 Sol, GPT-6 Astra and Fable 5.1 routes remain valid; move an alias only through a separately approved new alias/version.
+
+```json
+{
+  "openai-sol-6-2": {
+    "id": "openai-sol-6-2",
+    "adapter": "openai-compatible",
+    "provider": "openai",
+    "profile": "openai",
+    "model": "gpt-6.2-sol",
+    "baseUrl": "https://api.openai.com",
+    "credentialBinding": "UPSTREAM_API_KEY",
+    "endpoints": ["chat", "responses"],
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsStructuredJson": true,
+    "timeoutMs": 60000
+  },
+  "openai-astra-6-2": {
+    "id": "openai-astra-6-2",
+    "adapter": "openai-compatible",
+    "provider": "openai",
+    "profile": "openai",
+    "model": "gpt-6.2-astra",
+    "baseUrl": "https://api.openai.com",
+    "credentialBinding": "UPSTREAM_API_KEY",
+    "endpoints": ["chat", "responses"],
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsStructuredJson": true,
+    "timeoutMs": 60000
+  },
+  "anthropic-fable-5-2": {
+    "id": "anthropic-fable-5-2",
+    "adapter": "anthropic",
+    "provider": "anthropic",
+    "profile": "anthropic",
+    "model": "claude-fable-5-2",
+    "baseUrl": "https://api.anthropic.com",
+    "credentialBinding": "ANTHROPIC_API_KEY",
+    "endpoints": ["chat", "responses"],
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsStructuredJson": true,
+    "timeoutMs": 60000
+  }
+}
+```
+
+GPT-6.2 Sol and Astra reject reasoning effort `none`; the gateway never sends it, because only `low|medium|high` are public. Their long-context rates rise above 272K input tokens, so approve a rate card for the context tier the product allows. Fable 5.2 behaves like Fable 5.1 for this adapter (always-on adaptive thinking counted in output, no sampling controls or forced tools), but the Anthropic organization or workspace must have 30-day data retention or requests return 400, and structured JSON is unavailable in customer-managed-encryption organizations. Fable 5.2 has its own rate limit, separate from Fable 5.1. Verify account access and canary results separately; this refresh used no paid provider calls. Publish display metadata only on explicitly approved aliases (`GPT-6.2 Sol` / `openai` / `balanced`, `GPT-6.2 Astra` / `openai` / `premium`, or `Claude Fable 5.2` / `anthropic` / `premium`).
 
 ## 3. Apply migrations
 
