@@ -10,6 +10,11 @@ overrides:
   brace-expansion@<1.1.20: 1.1.21
   brace-expansion@>=4.0.0 <5.0.11: 5.0.12
   undici@>=7.0.0 <7.30.1: 7.30.1
+  # Remove once ESLint and Miniflare ranges resolve patched releases
+  # (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f,
+  # GHSA-37g9-w4hg-h9qr).
+  cross-spawn@>=7.0.0 <7.1.2: 7.1.2
+  ws@>=8.0.0 <8.23.1: 8.23.1
   # Remove once the Workers pool pins a patched Zod release.
   "@cloudflare/vitest-pool-workers>zod": 4.6.7
 
