@@ -91,7 +91,7 @@ For low-cost Claude, use this alternative route (not both under the same ID):
 }
 ```
 
-The model IDs were checked against official docs on 2026-12-01. See [current options and the native Anthropic request subset](../configuration.md#native-anthropic). Choose a deadline below the product's outer timeout. Do not silently remap an existing alias that accepts sampling controls or `json_object` to Claude; provision an approved compatible alias/version. New routes still need provider-account access and a synthetic canary.
+The model IDs were checked against official docs on 2027-01-01. See [current options and the native Anthropic request subset](../configuration.md#native-anthropic). Choose a deadline below the product's outer timeout. Do not silently remap an existing alias that accepts sampling controls or `json_object` to Claude; provision an approved compatible alias/version. New routes still need provider-account access and a synthetic canary.
 
 ### Optional November 2026 routes
 
@@ -184,6 +184,59 @@ These are further opt-in private examples under the same rules: they do not repl
 ```
 
 GPT-6.2 Sol and Astra reject reasoning effort `none`; the gateway never sends it, because only `low|medium|high` are public. Their long-context rates rise above 272K input tokens, so approve a rate card for the context tier the product allows. Fable 5.2 behaves like Fable 5.1 for this adapter (always-on adaptive thinking counted in output, no sampling controls or forced tools), but the Anthropic organization or workspace must have 30-day data retention or requests return 400. Set `"supportsStructuredJson": false` on the Fable 5.2 route for an organization with customer-managed encryption keys, where Anthropic does not offer structured outputs; otherwise the gateway admits structured requests that upstream rejects. `supportsImages` follows the other examples but is not sufficient: the gateway currently rejects image input on every non-fixture route because no billable adapter has a reviewed image-token bound. Fable 5.2 has its own rate limit, separate from Fable 5.1. Verify account access and canary results separately; this refresh used no paid provider calls. Publish display metadata only on explicitly approved aliases (`GPT-6.2 Sol` / `openai` / `balanced`, `GPT-6.2 Astra` / `openai` / `premium`, or `Claude Fable 5.2` / `anthropic` / `premium`).
+
+### Optional January 2027 routes
+
+These are further opt-in private examples under the same rules: they do not replace the low-cost routes, overwrite the November or December route IDs, or remap any alias. Existing GPT-6.2 Astra, GPT-6 Astra, Sonnet 5.5 and Opus 5.5 routes remain valid; move an alias only through a separately approved new alias/version.
+
+```json
+{
+  "openai-astra-6-3": {
+    "id": "openai-astra-6-3",
+    "adapter": "openai-compatible",
+    "provider": "openai",
+    "profile": "openai",
+    "model": "gpt-6.3-astra",
+    "baseUrl": "https://api.openai.com",
+    "credentialBinding": "UPSTREAM_API_KEY",
+    "endpoints": ["chat", "responses"],
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsStructuredJson": true,
+    "timeoutMs": 60000
+  },
+  "anthropic-sonnet-5-6": {
+    "id": "anthropic-sonnet-5-6",
+    "adapter": "anthropic",
+    "provider": "anthropic",
+    "profile": "anthropic",
+    "model": "claude-sonnet-5-6",
+    "baseUrl": "https://api.anthropic.com",
+    "credentialBinding": "ANTHROPIC_API_KEY",
+    "endpoints": ["chat", "responses"],
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsStructuredJson": true,
+    "timeoutMs": 60000
+  },
+  "anthropic-opus-5-6": {
+    "id": "anthropic-opus-5-6",
+    "adapter": "anthropic",
+    "provider": "anthropic",
+    "profile": "anthropic",
+    "model": "claude-opus-5-6",
+    "baseUrl": "https://api.anthropic.com",
+    "credentialBinding": "ANTHROPIC_API_KEY",
+    "endpoints": ["chat", "responses"],
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "supportsStructuredJson": true,
+    "timeoutMs": 60000
+  }
+}
+```
+
+GPT-6.3 Astra rejects reasoning effort `none` and has no Pro or Ultrafast mode; the gateway sends none of these. Its long-context rates apply to the whole request above 272K input tokens, so approve a rate card for the context tier the product allows. Sonnet 5.6 and Opus 5.6 always think adaptively, and thinking counts toward the output ceiling. With no `reasoning_effort`, both default to `medium`, lower than Sonnet 5.5's `high`. Opus 5.6 needs an Anthropic organization or workspace with 30-day data retention, or confirmed Legacy ZDR eligibility, or requests return 400; Sonnet 5.6 has no such requirement. On both Claude models, structured schemas with nonstandard keywords such as `nullable` return 400, and a rare schema mismatch arrives as `schema_enforcement_failed`, which the gateway reports as incomplete. Check each product's schemas before enabling `supportsStructuredJson`. As with the December examples, `supportsImages` alone does not enable image input on a non-fixture route. Verify account access and canary results separately; this refresh used no paid provider calls. Publish display metadata only on explicitly approved aliases (`GPT-6.3 Astra` / `openai` / `premium`, `Claude Sonnet 5.6` / `anthropic` / `balanced`, or `Claude Opus 5.6` / `anthropic` / `premium`).
 
 ## 3. Apply migrations
 
