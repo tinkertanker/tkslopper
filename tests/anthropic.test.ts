@@ -292,6 +292,8 @@ describe("Anthropic provider contract", () => {
     "claude-opus-5-5",
     "claude-fable-5-1",
     "claude-fable-5-2",
+    "claude-sonnet-5-6",
+    "claude-opus-5-6",
   ])(
     "maps Responses instructions and native JSON schema without tools (%s)",
     async (physicalModel) => {
@@ -407,6 +409,7 @@ describe("Anthropic provider contract", () => {
     ["model_context_window_exceeded", "length", "incomplete"],
     ["refusal", "content_filter", "completed"],
     ["pause_turn", null, "incomplete"],
+    ["schema_enforcement_failed", null, "incomplete"],
   ])(
     "preserves %s rather than returning a completed answer",
     async (stop_reason, finish, status) => {

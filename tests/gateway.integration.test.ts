@@ -2721,6 +2721,27 @@ describe("student-facing gateway behaviour", () => {
       tier: "premium",
       is_default: false,
     });
+    expect(body.data).toContainEqual({
+      id: "gpt-6.3-astra",
+      provider: "openai",
+      display_name: "GPT-6.3 Astra",
+      tier: "premium",
+      is_default: false,
+    });
+    expect(body.data).toContainEqual({
+      id: "claude-sonnet-5-6",
+      provider: "anthropic",
+      display_name: "Claude Sonnet 5.6",
+      tier: "balanced",
+      is_default: false,
+    });
+    expect(body.data).toContainEqual({
+      id: "claude-opus-5-6",
+      provider: "anthropic",
+      display_name: "Claude Opus 5.6",
+      tier: "premium",
+      is_default: false,
+    });
     const ids = new Set<string>();
     for (const entry of body.data) {
       expect(Object.keys(entry).sort()).toEqual([
